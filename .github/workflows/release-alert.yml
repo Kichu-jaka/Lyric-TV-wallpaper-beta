@@ -1,0 +1,41 @@
+name: Release Alert
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'version.json'
+      - 'CHANGELOG.md'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read version metadata
+        id: meta
+        run: |
+          VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('version.json','utf8')).version")
+          NOTES=$(node -pe "JSON.parse(require('fs').readFileSync('version.json','utf8')).notes || ''")
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "notes=${NOTES}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release for Watch subscribers
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "Lyric TV Wallpaper v${{ steps.meta.outputs.version }}"
+          body: |
+            ${{ steps.meta.outputs.notes }}
+
+            ---
+            - **Connected Core Repo:** https://github.com/Kichu-jaka/Lyric-TV-beta-
+            - **Full Changelog:** https://github.com/Kichu-jaka/Lyric-TV-wallpaper-beta/blob/main/CHANGELOG.md
+          generate_release_notes: true
