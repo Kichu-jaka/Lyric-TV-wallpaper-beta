@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyric TV Wallpaper Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Share+Tech+Mono&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/console.css" />
+</head>
+<body>
+    <!-- Animated Fluid Aurora Backdrop -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <main class="console-shell">
+        <!-- Top Liquid Glass Header & Live Status Bar -->
+        <header class="lg-card header-card" data-tilt="subtle">
+            <div class="glass-sheen"></div>
+            <div class="header-left">
+                <div class="brand-mark" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div>
+                    <h1 class="brand-title">Lyric TV <span class="brand-sub">Wallpaper Console</span></h1>
+                    <div class="status-line">
+                        <span class="pill-badge" id="badge-backend">
+                            <i class="dot" id="dot-backend"></i>
+                            <span id="lbl-backend">Checking backend...</span>
+                        </span>
+                        <span class="pill-badge" id="badge-wallpaper">
+                            <i class="dot" id="dot-wallpaper"></i>
+                            <span id="lbl-wallpaper">Checking wallpaper...</span>
+                        </span>
+                        <span class="track-readout" id="lbl-track">Idle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-toggle-wp" class="lg-btn primary" type="button">Start Wallpaper</button>
+                <button id="btn-open-studio" class="lg-btn" type="button" title="Open Lyric TV Studio in browser">Studio</button>
+                <button id="btn-check-updates" class="lg-btn" type="button" title="Check GitHub for updates">Updates</button>
+            </div>
+        </header>
+
+        <!-- Update Alert Strip (hidden unless update check triggers) -->
+        <section id="update-banner" class="lg-card update-banner" hidden>
+            <div class="glass-sheen"></div>
+            <span class="update-dot"></span>
+            <span id="update-banner-text">Checking GitHub...</span>
+            <a id="update-banner-link" class="lg-btn sm primary" href="https://github.com/Kichu-jaka/Lyric-TV-wallpaper-beta/commits/main" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <button id="btn-close-update" class="lg-btn sm" type="button">&times;</button>
+        </section>
+
+        <div class="console-grid">
+            <!-- Left Panel: Templates & Favourites -->
+            <section class="lg-card panel-templates" data-tilt="subtle">
+                <div class="glass-sheen"></div>
+                <div class="panel-head">
+                    <div>
+                        <h2>Visual Templates</h2>
+                        <p>Click a card to switch live &bull; Star cards for Favourite Mix</p>
+                    </div>
+                    <span class="fav-summary" id="lbl-fav-summary">0 Favourites</span>
+                </div>
+                <div id="template-grid" class="template-grid"></div>
+            </section>
+
+            <!-- Right Panel: Efficiency, Pause & Appearance Settings -->
+            <section class="lg-card panel-settings" data-tilt="subtle">
+                <div class="glass-sheen"></div>
+                <div class="panel-head">
+                    <div>
+                        <h2>Efficiency &amp; Behavior</h2>
+                        <p>Changes apply live to your borderless wallpaper</p>
+                    </div>
+                </div>
+
+                <div class="setting-block">
+                    <div class="setting-label">
+                        <span>Pause When Another App Is Open</span>
+                        <span class="setting-val" id="val-pause">Any App</span>
+                    </div>
+                    <div class="seg-group" data-setting="pauseMode">
+                        <button type="button" class="lg-pill" data-val="any-app">Any App</button>
+                        <button type="button" class="lg-pill" data-val="maximized">Maximized</button>
+                        <button type="button" class="lg-pill" data-val="off">Off</button>
+                    </div>
+                </div>
+
+                <div class="setting-block row-between">
+                    <div>
+                        <div class="setting-title">Keep Live Behind Console</div>
+                        <div class="setting-hint">Ignore this Console window when auto-pausing</div>
+                    </div>
+                    <button id="btn-ignore-console" type="button" class="lg-switch" aria-pressed="true">
+                        <span class="switch-knob"></span>
+                    </button>
+                </div>
+
+                <div class="setting-block">
+                    <div class="setting-label">
+                        <span>Max Frame Rate (FPS Cap)</span>
+                        <span class="setting-val" id="val-fps">30 fps</span>
+                    </div>
+                    <div class="seg-group" data-setting="fps">
+                        <button type="button" class="lg-pill" data-val="24">24</button>
+                        <button type="button" class="lg-pill" data-val="30">30</button>
+                        <button type="button" class="lg-pill" data-val="45">45</button>
+                        <button type="button" class="lg-pill" data-val="60">60</button>
+                    </div>
+                </div>
+
+                <div class="setting-block">
+                    <div class="setting-label">
+                        <span>Resolution Scale (DPR Cap)</span>
+                        <span class="setting-val" id="val-dpr">1.0x</span>
+                    </div>
+                    <div class="seg-group" data-setting="dprCap">
+                        <button type="button" class="lg-pill" data-val="1">1.0x Eco</button>
+                        <button type="button" class="lg-pill" data-val="1.25">1.25x</button>
+                        <button type="button" class="lg-pill" data-val="1.5">1.5x Crisp</button>
+                    </div>
+                </div>
+
+                <div class="setting-block">
+                    <div class="setting-label">
+                        <span>Vignette &amp; FX Level</span>
+                        <span class="setting-val" id="val-fx">Full</span>
+                    </div>
+                    <div class="seg-group" data-setting="fxLevel">
+                        <button type="button" class="lg-pill" data-val="full">Full</button>
+                        <button type="button" class="lg-pill" data-val="subtle">Subtle</button>
+                        <button type="button" class="lg-pill" data-val="clean">Clean</button>
+                    </div>
+                </div>
+
+                <div class="setting-block">
+                    <div class="setting-label">
+                        <span>Lyric Reveal Style</span>
+                        <span class="setting-val" id="val-reveal">VCR</span>
+                    </div>
+                    <div class="seg-group" data-setting="revealMode">
+                        <button type="button" class="lg-pill" data-val="type">VCR</button>
+                        <button type="button" class="lg-pill" data-val="karaoke">Karaoke</button>
+                        <button type="button" class="lg-pill" data-val="fade">Glow</button>
+                    </div>
+                </div>
+
+                <div class="setting-block">
+                    <div class="setting-label">
+                        <span>Album Edge Glow Intensity</span>
+                        <span class="setting-val" id="val-glow">100%</span>
+                    </div>
+                    <div class="slider-wrap">
+                        <input id="rng-glow" type="range" min="0" max="180" value="100" />
+                    </div>
+                </div>
+
+                <div class="setting-block row-between">
+                    <div>
+                        <div class="setting-title">GitHub Startup Update Alerts</div>
+                        <div class="setting-hint">Checks both Lyric-TV-Wallpaper &amp; Lyric-TV-beta-</div>
+                    </div>
+                    <button id="btn-upd-start" type="button" class="lg-switch" aria-pressed="true">
+                        <span class="switch-knob"></span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="console-footer">
+            <span>Connected to <a href="https://github.com/Kichu-jaka/Lyric-TV-beta-" target="_blank" rel="noopener noreferrer">Kichu-jaka/Lyric-TV-beta-</a> &amp; <a href="https://github.com/Kichu-jaka/Lyric-TV-wallpaper-beta" target="_blank" rel="noopener noreferrer">Lyric-TV-wallpaper-beta</a></span>
+            <span id="save-indicator" class="save-indicator">Synced</span>
+        </footer>
+    </main>
+
+    <script src="/console.js"></script>
+</body>
+</html>
