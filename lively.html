@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyric TV Live Wallpaper</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #050712;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        iframe {
+            border: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .status {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            padding: 24px;
+            background: radial-gradient(circle at 50% 45%, #0d1633 0%, #050712 75%);
+        }
+        .status h1 { margin: 0; font-size: 24px; color: #f8fafc; }
+        .status p { margin: 0; font-size: 13px; color: #94a3b8; max-width: 460px; line-height: 1.5; }
+        .status code { color: #7dd3fc; }
+    </style>
+</head>
+<body>
+    <div id="status" class="status">
+        <h1>Lyric TV Live Wallpaper</h1>
+        <p id="msg">Connecting to local Lyric TV engine on <code>http://127.0.0.1:41937/</code>...</p>
+    </div>
+    <iframe id="frame" hidden></iframe>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const tpl = params.get('template') || 'fav-mix';
+            const target = `http://127.0.0.1:41937/?wallpaper=1&template=${encodeURIComponent(tpl)}`;
+            const frame = document.getElementById('frame');
+            const status = document.getElementById('status');
+            const msg = document.getElementById('msg');
+
+            async function probe() {
+                try {
+                    const r = await fetch('http://127.0.0.1:41937/api/state', { cache: 'no-store' });
+                    if (r.ok) {
+                        frame.src = target;
+                        frame.hidden = false;
+                        status.style.display = 'none';
+                        return;
+                    }
+                } catch {}
+                msg.innerHTML = 'Waiting for Lyric TV backend (<code>http://127.0.0.1:41937/</code>). Run <code>Start_Wallpaper.bat</code> or <code>Start_LyricTV.bat</code>.';
+                setTimeout(probe, 2000);
+            }
+            probe();
+        })();
+    </script>
+</body>
+</html>

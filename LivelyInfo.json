@@ -1,0 +1,13 @@
+{
+  "AppVersion": "2.0.0",
+  "Title": "Lyric TV Live Wallpaper",
+  "Thumbnail": "",
+  "Preview": "",
+  "Desc": "Real-time music-reactive lyric desktop wallpaper powered by Lyric TV (https://github.com/Kichu-jaka/Lyric-TV-beta-).",
+  "Author": "Kichu-jaka / Ren",
+  "License": "MIT",
+  "Contact": "https://github.com/Kichu-jaka/Lyric-TV-wallpaper-beta",
+  "Type": 1,
+  "FileName": "lively.html",
+  "Arguments": ""
+}

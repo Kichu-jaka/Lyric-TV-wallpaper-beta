@@ -1,0 +1,15 @@
+{
+  "port": 41937,
+  "template": "fav-mix",
+  "coreRepoPath": "",
+  "pauseMode": "any-app",
+  "ignoreConsoleWindow": true,
+  "fps": 30,
+  "dprCap": 1.0,
+  "fxLevel": "full",
+  "glowIntensity": 100,
+  "revealMode": "type",
+  "favorites": [],
+  "checkUpdatesOnStart": true,
+  "updateIntervalMinutes": 360
+}

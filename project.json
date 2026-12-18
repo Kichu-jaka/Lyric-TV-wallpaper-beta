@@ -1,0 +1,17 @@
+{
+  "contentrating": "Everyone",
+  "description": "Reactive music visualizer and synced word-by-word lyric background powered by Lyric TV (Kichu-jaka/Lyric-TV-beta-).",
+  "file": "lively.html",
+  "general": {
+    "supportsaudioprocessing": false
+  },
+  "tags": [
+    "Music",
+    "Abstract",
+    "Visualizer",
+    "Lyrics"
+  ],
+  "title": "Lyric TV Live Wallpaper",
+  "type": "web",
+  "visibility": "public"
+}

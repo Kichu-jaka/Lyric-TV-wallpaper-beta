@@ -1,0 +1,10 @@
+{
+  "app": "Lyric-TV-Wallpaper",
+  "version": "2.0.0",
+  "repo": "Kichu-jaka/Lyric-TV-wallpaper-beta",
+  "branch": "main",
+  "upstreamRepo": "Kichu-jaka/Lyric-TV-beta-",
+  "upstreamBranch": "main",
+  "updatedAt": "2026-12-19",
+  "notes": "Native compiled C# Wallpaper Engine (LyricTVWallpaper.exe) replacing batch/hidden PowerShell launchers, plus Wallpaper Engine (project.json) and Lively Wallpaper (LivelyInfo.json) integration."
+}

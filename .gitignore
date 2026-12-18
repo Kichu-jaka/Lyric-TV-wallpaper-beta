@@ -1,0 +1,16 @@
+# Compiled native engine binaries (built locally via build.ps1 / Start_Wallpaper.bat)
+LyricTVWallpaper.exe
+*.exe
+*.pdb
+*.obj
+
+# Auto-downloaded core server fallback & local backups
+core/
+*.log
+*.bak
+*.tmp
+
+# Windows / macOS OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
